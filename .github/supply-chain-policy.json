@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "incidents": [
+    {
+      "id": "HCSEC-2026-64",
+      "title": "Security Update Regarding HashiCorp CI Systems",
+      "status": "active",
+      "enforcement": "block",
+      "published_at": "2026-12-07T18:51:49Z",
+      "review_after": "2026-12-15",
+      "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "affected": {
+        "container_namespaces": [
+          "hashicorp"
+        ],
+        "terraform_provider_namespaces": [
+          "hashicorp"
+        ],
+        "github_owners": [
+          "hashicorp"
+        ],
+        "download_hosts": [
+          "releases.hashicorp.com"
+        ]
+      },
+      "indicators": [
+        {
+          "type": "ipv4",
+          "value": "154.192.25.245"
+        },
+        {
+          "type": "ipv4",
+          "value": "32.197.127.15"
+        },
+        {
+          "type": "ipv4",
+          "value": "84.75.40.249"
+        },
+        {
+          "type": "domain",
+          "value": "euploading.com"
+        },
+        {
+          "type": "domain",
+          "value": "app.lhr.life"
+        }
+      ]
+    }
+  ]
+}

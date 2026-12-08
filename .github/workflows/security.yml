@@ -11,12 +11,21 @@ permissions:
   contents: read
 
 jobs:
+  supply-chain-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/supply-chain-audit.py --root .
+
   pip-audit:
     name: Python dependency audit
+    needs: supply-chain-audit
     runs-on: ubuntu-24.04  # pinned: 'ubuntu-latest' moves to 26.04 from 2026-10-19 (actions/runner-images#14748)
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
       - run: python -m pip install pip-audit
@@ -24,10 +33,11 @@ jobs:
 
   bandit:
     name: Bandit (static security analysis)
+    needs: supply-chain-audit
     runs-on: ubuntu-24.04  # pinned: 'ubuntu-latest' moves to 26.04 from 2026-10-19 (actions/runner-images#14748)
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
       - run: python -m pip install bandit
